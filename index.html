@@ -21,10 +21,39 @@
     }
   </style>
 </head>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0d47a1" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 <body>
   <iframe
     src="https://script.google.com/macros/s/AKfycbxoZJLu-aCrQ-2Qb5a6NMqvSMvMIcmkWcC8So6W1sZNDXPu5ftL2PjSSGTU9v_7pZ32/exec"
     allow="fullscreen; clipboard-read; clipboard-write"
   ></iframe>
 </body>
+  <script>
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("btnInstallApp");
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (installBtn) installBtn.style.display = "inline-flex";
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+  }
+</script>
 </html>
