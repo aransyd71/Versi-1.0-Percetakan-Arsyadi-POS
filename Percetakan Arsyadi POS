@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Percetakan Arsyadi - POS</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbxoZJLu-aCrQ-2Qb5a6NMQvSMvMlcmkWcC8So6W1sZNDXPu5ftL2PjSSGTU9v_7pZ32/exec"
+    allow="fullscreen; clipboard-read; clipboard-write"
+  ></iframe>
+</body>
+</html>
